@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact AXIS Technologies</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #fff;
+      min-height: 100vh;
+      padding: 25px 15px;
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,20,0,0.6)),
+      url("images/4.jpeg");
+      background-size: cover;
+    }
+
+    main {
+      max-width: 500px;
+      margin: auto
+    }
+
+    h1 {
+      font-size: clamp(28px, 8vw, 40px)
+    }
+
+    .card {
+      background: rgba(0, 0, 0, .4);
+      padding: 22px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      overflow-wrap: anywhere
+    }
+
+    a {
+      color: #fff
+    }
+
+    .btn,
+    input,
+    textarea,
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      font: 16px Arial, sans-serif
+    }
+
+    .btn {
+      background: #fff;
+      color: #0b0f19;
+      text-decoration: none;
+      font-weight: bold
+    }
+
+    button {
+      background: #25D366;
+      color: #06301a;
+      font-weight: bold;
+      cursor: pointer
+    }
+
+    .service{text-align:left;font-size:18px;line-height:1.8}
+    a.btn{display:block;width:95%;padding:15px;margin:12px auto;border-radius:10px;font-size:18px;font-weight:bold;background:#25D366;color:#fff;text-decoration:none}
+    a.dark{background:#111827}
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Contact AXIS Technologies</h1>
+    <p>Ask about custom wish pages, business greetings or advertising with us.</p>
+
+    <div class="card">
+  <h3>My Services</h3>
+  <div class="service">
+    ✅ Business Website<br>
+    ✅ Wish / Greeting Website<br>
+    ✅ Shop Website<br>
+    ✅ Portfolio Website<br>
+    ✅ WhatsApp Order Website
+  </div>
+</div>
+
+    
+    <div class="card">
+      <a class="btn" id="call">📞 Call us</a>
+      <a class="btn" id="mail">✉️ Email us</a>
+    </div>
+
+    
+
+    <form class="card" id="form">
+      <input id="name" placeholder="Your name" aria-label="Your name" required>
+      <textarea id="message" rows="4" placeholder="Your message" aria-label="Your message" required></textarea>
+      <button>Send on WhatsApp</button>
+    </form>
+
+    <p><a href="index.html" class="btn dark">⬅ Back to Wishes</a></p>
+  </main>
+  <script>
+    // PUT YOUR OWN DETAILS HERE
+    const WHATSAPP = '256752227294';          // country code, no + or spaces
+    const PHONE = '+256752227294';
+    const EMAIL = 'abdulazizaxis456@example.com';
+
+    const $ = id => document.getElementById(id);
+    $('call').href = 'tel:' + PHONE;
+    $('mail').href = 'mailto:' + EMAIL;
+    $('form').onsubmit = e => {
+      e.preventDefault();
+      const text = `Hello AXIS, my name is ${$('name').value.trim()}. ${$('message').value.trim()}`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank');
+    };
+  </script>
+  <footer>© <span id="year"></span> AXIS TECHNOLOGIES. All rights reserved.</footer>
+</body>
+
+</html>
